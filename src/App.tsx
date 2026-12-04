@@ -58,7 +58,6 @@ export const App: React.FC = () => {
       <ZenPomodoroBar />
 
       <main className="max-w-6xl mx-auto px-4 pt-5 space-y-6">
-        {/* هدر وضعیت رجیستری و آمار بانک اطلاعاتی فاز ۲ */}
         <section className="surface-card rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
@@ -74,7 +73,6 @@ export const App: React.FC = () => {
               </p>
             </div>
 
-            {/* آمار ماژول‌های ثبت‌شده در فصل ۴ */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 w-full lg:w-auto">
               <div className="bg-slate-100 dark:bg-slate-800/90 px-3 py-2 rounded-2xl text-center">
                 <div className="text-lg font-black text-indigo-600 dark:text-indigo-400">
@@ -103,7 +101,6 @@ export const App: React.FC = () => {
             </div>
           </div>
 
-          {/* تب‌های مرور دیتای فاز ۲ روی گوشی اندروید */}
           <div className="flex flex-wrap items-center gap-2 mt-5 pt-4 border-t border-slate-200/70 dark:border-slate-800">
             <button
               onClick={() => setActiveTab('lessons')}
@@ -152,10 +149,8 @@ export const App: React.FC = () => {
           </div>
         </section>
 
-        {/* تب ۱: نمایش درس‌نامه با تغییر لحن و سطح مدرسه */}
         {activeTab === 'lessons' && (
           <div className="space-y-5">
-            {/* انتخابگر ۵ درس فصل ۴ */}
             <div className="flex overflow-x-auto gap-2 pb-1">
               {chapter.lessons.map((lesson, idx) => (
                 <button
@@ -172,14 +167,12 @@ export const App: React.FC = () => {
               ))}
             </div>
 
-            {/* کارت اصلی درس همراه با سوییچر ۳ لحن (Tone Switcher) */}
             <div className="surface-card rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-5">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <h3 className="text-lg font-extrabold text-indigo-600 dark:text-indigo-400">
                   {currentLesson.title}
                 </h3>
 
-                {/* دکمه‌های تغییر لحن توضیح */}
                 <div className="flex flex-wrap items-center gap-1.5 bg-slate-100 dark:bg-slate-800 p-1.5 rounded-2xl">
                   {tones.map((t) => (
                     <button
@@ -197,7 +190,6 @@ export const App: React.FC = () => {
                 </div>
               </div>
 
-              {/* محتوای لحن انتخاب‌شده */}
               <div className="rounded-2xl bg-indigo-500/5 border border-indigo-500/20 p-4 space-y-3">
                 <div className="font-bold text-sm sm:text-base text-indigo-700 dark:text-indigo-300">
                   {currentToneData.title}
@@ -219,7 +211,6 @@ export const App: React.FC = () => {
                 </ul>
               </div>
 
-              {/* فرمول‌های هسته درس با رنگ‌بندی */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 {currentLesson.coreFormulas.map((formula) => (
                   <div
@@ -239,7 +230,6 @@ export const App: React.FC = () => {
                 ))}
               </div>
 
-              {/* باکس ویژه سطح مدرسه انتخاب‌شده در نوار بالا (عادی / نمونه دولتی / سمپاد) */}
               <div className="rounded-2xl border-2 border-purple-500/30 bg-purple-500/5 p-4 space-y-3">
                 <div className="flex items-center justify-between">
                   <span className="text-xs sm:text-sm font-extrabold text-purple-700 dark:text-purple-300">
@@ -271,7 +261,6 @@ export const App: React.FC = () => {
                 </div>
               </div>
 
-              {/* مثال حل‌شده گام‌به‌گام درس */}
               {currentLesson.interactiveExamples.map((ex) => (
                 <div key={ex.id} className="pt-2">
                   <h4 className="font-bold text-sm sm:text-base mb-2">
@@ -288,7 +277,6 @@ export const App: React.FC = () => {
           </div>
         )}
 
-        {/* تب ۲: نمایش تمرین‌های کتاب درسی با حل گام‌به‌گام رنگی */}
         {activeTab === 'exercises' && (
           <div className="space-y-4">
             {chapter.textbookExercises.map((ex) => (
@@ -317,7 +305,6 @@ export const App: React.FC = () => {
           </div>
         )}
 
-        {/* تب ۳: فلش‌کارت‌های لایتنر و نقشه ذهنی */}
         {activeTab === 'flashcards' && (
           <div className="space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -344,7 +331,6 @@ export const App: React.FC = () => {
               ))}
             </div>
 
-            {/* شاخه‌های نقشه ذهنی */}
             <div className="surface-card rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5">
               <div className="flex items-center gap-2 mb-4">
                 <Network className="w-5 h-5 text-indigo-600" />
@@ -366,7 +352,6 @@ export const App: React.FC = () => {
           </div>
         )}
 
-        {/* تب ۴: پیش‌نیازهای پایه هفتم و هشتم و اسکریپت پادکست شب امتحان */}
         {activeTab === 'prerequisites' && (
           <div className="space-y-5">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -387,7 +372,6 @@ export const App: React.FC = () => {
               ))}
             </div>
 
-            {/* پیش‌نمایش پادکست شب امتحان */}
             <div className="surface-card rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-3">
               <div className="flex items-center gap-2 text-indigo-600 dark:text-indigo-400">
                 <Radio className="w-5 h-5" />

@@ -139,7 +139,7 @@ export const ExamRadarHub: React.FC = () => {
   const [userAnswers, setUserAnswers] = useState<Record<string, number>>({});
 
   // Mistake Bank & Radar Scores State
-  const [mistakes, setMistakes] = useState<interface MistakeBankItem[]>([]);
+  const [mistakes, setMistakes] = useState<MistakeBankItem[]>([]);
   const [radarScores, setRadarScores] = useState<number[]>([72, 68, 65, 75, 60]);
 
   useEffect(() => {
@@ -222,7 +222,7 @@ export const ExamRadarHub: React.FC = () => {
     setIsExamSubmitted(true);
 
     let correctCount = 0;
-    const newMistakes: interface MistakeBankItem[] = [];
+    const newMistakes: MistakeBankItem[] = [];
     const nextRadar = [...radarScores];
 
     for (const q of allNormalizedQuestions) {

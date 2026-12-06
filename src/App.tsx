@@ -5,11 +5,15 @@ import { MathRenderer, StepByStepMathResolver } from '@/components/math/MathRend
 import { FloatingMathKeyboard } from '@/components/tools/FloatingMathKeyboard';
 import { RadicalSimulator } from '@/components/tools/RadicalSimulator';
 import { MathScratchpad } from '@/components/tools/MathScratchpad';
+import { SocraticAiTutor } from '@/components/ai/SocraticAiTutor';
+import { PhotoMathInspector } from '@/components/ai/PhotoMathInspector';
 import { chapterRegistry } from '@/registry/chapterRegistry';
 import '@/data/chapters';
 import { ExplanationTone } from '@/types/curriculum';
 import {
   BookOpen,
+  Bot,
+  Camera,
   CheckCircle2,
   Compass,
   FileQuestion,
@@ -35,11 +39,12 @@ export const App: React.FC = () => {
   const chapter = chapterRegistry.getActiveOrFirstChapter(activeChapterId);
   const [selectedLessonIndex, setSelectedLessonIndex] = useState(0);
   const [activeTab, setActiveTab] = useState<
-    'lessons' | 'exercises' | 'lab' | 'flashcards' | 'prerequisites'
-  >('lab');
+    'aiTutor' | 'lab' | 'lessons' | 'exercises' | 'flashcards' | 'prerequisites'
+  >('aiTutor');
   const [activeLabTool, setActiveLabTool] = useState<
     'simulator' | 'scratchpad' | 'calculator'
   >('simulator');
+  const [activeAiTool, setActiveAiTool] = useState<'socratic' | 'inspector'>('socratic');
 
   useEffect(() => {
     const root = document.documentElement;
@@ -76,7 +81,7 @@ export const App: React.FC = () => {
               <div className="flex flex-wrap items-center gap-2 mb-2">
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-indigo-500/10 text-indigo-600 dark:text-indigo-400">
                   <Sparkles className="w-3.5 h-3.5" />
-                  فاز ۳ فعال شد: آزمایشگاه تعاملی، محور رادیکال‌ها و تخته لمسی
+                  فاز ۴ فعال شد: معلم خصوصی سقراطی، آواتار سخنگو و عیب‌یاب دست‌خط
                 </span>
                 <button
                   onClick={toggleMathKeyboard}
@@ -109,20 +114,31 @@ export const App: React.FC = () => {
               </div>
               <div className="bg-slate-100 dark:bg-slate-800/90 px-3 py-2 rounded-2xl text-center">
                 <div className="text-lg font-black text-amber-600 dark:text-amber-400">
-                  {chapter.flashcards.length} کارت
+                  Offline RAG
                 </div>
-                <div className="text-[11px] text-slate-500">جعبه لایتنر + تله‌ها</div>
+                <div className="text-[11px] text-slate-500">معلم صوتی و سقراطی</div>
               </div>
               <div className="bg-slate-100 dark:bg-slate-800/90 px-3 py-2 rounded-2xl text-center">
                 <div className="text-lg font-black text-purple-600 dark:text-purple-400">
-                  ۳ ابزار
+                  Math OCR
                 </div>
-                <div className="text-[11px] text-slate-500">محور، تخته و محاسبه‌گر</div>
+                <div className="text-[11px] text-slate-500">عیب‌یاب عکس دست‌خط</div>
               </div>
             </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-2 mt-5 pt-4 border-t border-slate-200/70 dark:border-slate-800">
+            <button
+              onClick={() => setActiveTab('aiTutor')}
+              className={`flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${
+                activeTab === 'aiTutor'
+                  ? 'bg-indigo-600 text-white shadow-sm'
+                  : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300'
+              }`}
+            >
+              <Bot className="w-4 h-4" />
+              🤖 معلم سقراطی و عیب‌یاب دست‌خط (فاز ۴)
+            </button>
             <button
               onClick={() => setActiveTab('lab')}
               className={`flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${
@@ -132,7 +148,7 @@ export const App: React.FC = () => {
               }`}
             >
               <Compass className="w-4 h-4" />
-              🧪 آزمایشگاه رادیکال، تخته لمسی و کیبورد (فاز ۳)
+              🧪 آزمایشگاه رادیکال و تخته لمسی (فاز ۳)
             </button>
             <button
               onClick={() => setActiveTab('lessons')}
@@ -180,6 +196,37 @@ export const App: React.FC = () => {
             </button>
           </div>
         </section>
+
+        {activeTab === 'aiTutor' && (
+          <div className="space-y-5">
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                onClick={() => setActiveAiTool('socratic')}
+                className={`flex items-center gap-1.5 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold border transition ${
+                  activeAiTool === 'socratic'
+                    ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
+                    : 'surface-card bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300'
+                }`}
+              >
+                <Bot className="w-4 h-4" />
+                ۱. معلم خصوصی هوشمند (سقراطی، صوتی STT/TTS و آواتار سخنگو)
+              </button>
+              <button
+                onClick={() => setActiveAiTool('inspector')}
+                className={`flex items-center gap-1.5 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold border transition ${
+                  activeAiTool === 'inspector'
+                    ? 'bg-rose-600 text-white border-rose-600 shadow-sm'
+                    : 'surface-card bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300'
+                }`}
+              >
+                <Camera className="w-4 h-4" />
+                ۲. عیب‌یاب دست‌خط با دوربین (Photo Math Inspector) + پادکست صوتی
+              </button>
+            </div>
+
+            {activeAiTool === 'socratic' ? <SocraticAiTutor /> : <PhotoMathInspector />}
+          </div>
+        )}
 
         {activeTab === 'lab' && (
           <div className="space-y-5">

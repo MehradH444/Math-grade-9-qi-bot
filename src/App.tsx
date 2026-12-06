@@ -2,16 +2,22 @@ import React, { useEffect, useState } from 'react';
 import { useAppStore } from '@/store/useAppStore';
 import { ZenPomodoroBar } from '@/components/ui/ZenPomodoroBar';
 import { MathRenderer, StepByStepMathResolver } from '@/components/math/MathRenderer';
+import { FloatingMathKeyboard } from '@/components/tools/FloatingMathKeyboard';
+import { RadicalSimulator } from '@/components/tools/RadicalSimulator';
+import { MathScratchpad } from '@/components/tools/MathScratchpad';
 import { chapterRegistry } from '@/registry/chapterRegistry';
 import '@/data/chapters';
 import { ExplanationTone } from '@/types/curriculum';
 import {
   BookOpen,
   CheckCircle2,
+  Compass,
   FileQuestion,
+  Keyboard,
   Layers,
   Lightbulb,
   Network,
+  PenTool,
   Radio,
   Sparkles,
 } from 'lucide-react';
@@ -23,11 +29,17 @@ export const App: React.FC = () => {
     schoolLevel,
     explanationTone,
     setExplanationTone,
+    toggleMathKeyboard,
   } = useAppStore();
 
   const chapter = chapterRegistry.getActiveOrFirstChapter(activeChapterId);
   const [selectedLessonIndex, setSelectedLessonIndex] = useState(0);
-  const [activeTab, setActiveTab] = useState<'lessons' | 'exercises' | 'flashcards' | 'prerequisites'>('lessons');
+  const [activeTab, setActiveTab] = useState<
+    'lessons' | 'exercises' | 'lab' | 'flashcards' | 'prerequisites'
+  >('lab');
+  const [activeLabTool, setActiveLabTool] = useState<
+    'simulator' | 'scratchpad' | 'calculator'
+  >('simulator');
 
   useEffect(() => {
     const root = document.documentElement;
@@ -54,17 +66,26 @@ export const App: React.FC = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors pb-12">
+    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors pb-16">
       <ZenPomodoroBar />
 
       <main className="max-w-6xl mx-auto px-4 pt-5 space-y-6">
         <section className="surface-card rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 mb-2">
-                <Sparkles className="w-3.5 h-3.5" />
-                فاز ۲ فعال شد: بانک اطلاعاتی جامع و رجیستری ماژولار
-              </span>
+              <div className="flex flex-wrap items-center gap-2 mb-2">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-indigo-500/10 text-indigo-600 dark:text-indigo-400">
+                  <Sparkles className="w-3.5 h-3.5" />
+                  فاز ۳ فعال شد: آزمایشگاه تعاملی، محور رادیکال‌ها و تخته لمسی
+                </span>
+                <button
+                  onClick={toggleMathKeyboard}
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/25 transition"
+                >
+                  <Keyboard className="w-3.5 h-3.5" />
+                  باز کردن کیبورد ریاضی شناور
+                </button>
+              </div>
               <h2 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
                 {chapter.title} — {chapter.subtitle}
               </h2>
@@ -94,14 +115,25 @@ export const App: React.FC = () => {
               </div>
               <div className="bg-slate-100 dark:bg-slate-800/90 px-3 py-2 rounded-2xl text-center">
                 <div className="text-lg font-black text-purple-600 dark:text-purple-400">
-                  {chapter.examBank.length} آزمون
+                  ۳ ابزار
                 </div>
-                <div className="text-[11px] text-slate-500">+ پادکست و نقشه ذهنی</div>
+                <div className="text-[11px] text-slate-500">محور، تخته و محاسبه‌گر</div>
               </div>
             </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-2 mt-5 pt-4 border-t border-slate-200/70 dark:border-slate-800">
+            <button
+              onClick={() => setActiveTab('lab')}
+              className={`flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${
+                activeTab === 'lab'
+                  ? 'bg-indigo-600 text-white shadow-sm'
+                  : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300'
+              }`}
+            >
+              <Compass className="w-4 h-4" />
+              🧪 آزمایشگاه رادیکال، تخته لمسی و کیبورد (فاز ۳)
+            </button>
             <button
               onClick={() => setActiveTab('lessons')}
               className={`flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${
@@ -148,6 +180,50 @@ export const App: React.FC = () => {
             </button>
           </div>
         </section>
+
+        {activeTab === 'lab' && (
+          <div className="space-y-5">
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                onClick={() => setActiveLabTool('simulator')}
+                className={`flex items-center gap-1.5 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold border transition ${
+                  activeLabTool === 'simulator'
+                    ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm'
+                    : 'surface-card bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300'
+                }`}
+              >
+                <Compass className="w-4 h-4" />
+                ۱. شبیه‌ساز محور رادیکال‌ها و حلزون فیثاغورث
+              </button>
+              <button
+                onClick={() => setActiveLabTool('scratchpad')}
+                className={`flex items-center gap-1.5 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold border transition ${
+                  activeLabTool === 'scratchpad'
+                    ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
+                    : 'surface-card bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300'
+                }`}
+              >
+                <PenTool className="w-4 h-4" />
+                ۲. تخته چرک‌نویس هوشمند لمسی + سنجاق سوال
+              </button>
+              <button
+                onClick={() => setActiveLabTool('calculator')}
+                className={`flex items-center gap-1.5 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold border transition ${
+                  activeLabTool === 'calculator'
+                    ? 'bg-purple-600 text-white border-purple-600 shadow-sm'
+                    : 'surface-card bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300'
+                }`}
+              >
+                <Keyboard className="w-4 h-4" />
+                ۳. کیبورد فرمول‌ساز و محاسبه‌گر هوشمند فصل ۴
+              </button>
+            </div>
+
+            {activeLabTool === 'simulator' && <RadicalSimulator />}
+            {activeLabTool === 'scratchpad' && <MathScratchpad />}
+            {activeLabTool === 'calculator' && <FloatingMathKeyboard inlineMode />}
+          </div>
+        )}
 
         {activeTab === 'lessons' && (
           <div className="space-y-5">
@@ -399,6 +475,9 @@ export const App: React.FC = () => {
           </div>
         )}
       </main>
+
+      {/* Global Floating Math Keyboard Drawer */}
+      <FloatingMathKeyboard />
     </div>
   );
 };

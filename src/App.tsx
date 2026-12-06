@@ -7,6 +7,9 @@ import { RadicalSimulator } from '@/components/tools/RadicalSimulator';
 import { MathScratchpad } from '@/components/tools/MathScratchpad';
 import { SocraticAiTutor } from '@/components/ai/SocraticAiTutor';
 import { PhotoMathInspector } from '@/components/ai/PhotoMathInspector';
+import { LeitnerMindMapHub } from '@/components/assessment/LeitnerMindMapHub';
+import { ExamRadarHub } from '@/components/assessment/ExamRadarHub';
+import { GamificationArena } from '@/components/assessment/GamificationArena';
 import { chapterRegistry } from '@/registry/chapterRegistry';
 import '@/data/chapters';
 import { ExplanationTone } from '@/types/curriculum';
@@ -16,14 +19,16 @@ import {
   Camera,
   CheckCircle2,
   Compass,
+  FileCheck2,
   FileQuestion,
   Keyboard,
   Layers,
   Lightbulb,
-  Network,
   PenTool,
   Radio,
   Sparkles,
+  Swords,
+  Trophy,
 } from 'lucide-react';
 
 export const App: React.FC = () => {
@@ -39,8 +44,11 @@ export const App: React.FC = () => {
   const chapter = chapterRegistry.getActiveOrFirstChapter(activeChapterId);
   const [selectedLessonIndex, setSelectedLessonIndex] = useState(0);
   const [activeTab, setActiveTab] = useState<
-    'aiTutor' | 'lab' | 'lessons' | 'exercises' | 'flashcards' | 'prerequisites'
-  >('aiTutor');
+    'assessment' | 'aiTutor' | 'lab' | 'lessons' | 'exercises' | 'prerequisites'
+  >('assessment');
+  const [activeAssessmentTool, setActiveAssessmentTool] = useState<
+    'examRadar' | 'leitnerMindMap' | 'gamification'
+  >('examRadar');
   const [activeLabTool, setActiveLabTool] = useState<
     'simulator' | 'scratchpad' | 'calculator'
   >('simulator');
@@ -81,14 +89,14 @@ export const App: React.FC = () => {
               <div className="flex flex-wrap items-center gap-2 mb-2">
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-indigo-500/10 text-indigo-600 dark:text-indigo-400">
                   <Sparkles className="w-3.5 h-3.5" />
-                  فاز ۴ فعال شد: معلم خصوصی سقراطی، آواتار سخنگو و عیب‌یاب دست‌خط
+                  تمامی فازهای ۱ تا ۵ فعال شدند: نسخه کامل ریاضی‌یار هوشمند نهم
                 </span>
                 <button
                   onClick={toggleMathKeyboard}
                   className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/25 transition"
                 >
                   <Keyboard className="w-3.5 h-3.5" />
-                  باز کردن کیبورد ریاضی شناور
+                  کیبورد ریاضی شناور
                 </button>
               </div>
               <h2 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
@@ -108,26 +116,37 @@ export const App: React.FC = () => {
               </div>
               <div className="bg-slate-100 dark:bg-slate-800/90 px-3 py-2 rounded-2xl text-center">
                 <div className="text-lg font-black text-emerald-600 dark:text-emerald-400">
-                  {chapter.textbookExercises.length} تمرین
+                  ۵ خانه لایتنر
                 </div>
-                <div className="text-[11px] text-slate-500">حل گام‌به‌گام رنگی</div>
+                <div className="text-[11px] text-slate-500">+ نقشه ذهنی قابل چاپ</div>
               </div>
               <div className="bg-slate-100 dark:bg-slate-800/90 px-3 py-2 rounded-2xl text-center">
                 <div className="text-lg font-black text-amber-600 dark:text-amber-400">
-                  Offline RAG
+                  آزمون + رادار
                 </div>
-                <div className="text-[11px] text-slate-500">معلم صوتی و سقراطی</div>
+                <div className="text-[11px] text-slate-500">بانک اشتباهات من</div>
               </div>
               <div className="bg-slate-100 dark:bg-slate-800/90 px-3 py-2 rounded-2xl text-center">
                 <div className="text-lg font-black text-purple-600 dark:text-purple-400">
-                  Math OCR
+                  دوئل ۶۰ ثانیه
                 </div>
-                <div className="text-[11px] text-slate-500">عیب‌یاب عکس دست‌خط</div>
+                <div className="text-[11px] text-slate-500">+ درخت مهارت فصل ۴</div>
               </div>
             </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-2 mt-5 pt-4 border-t border-slate-200/70 dark:border-slate-800">
+            <button
+              onClick={() => setActiveTab('assessment')}
+              className={`flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${
+                activeTab === 'assessment'
+                  ? 'bg-indigo-600 text-white shadow-sm'
+                  : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300'
+              }`}
+            >
+              <Trophy className="w-4 h-4" />
+              🏆 آزمون، لایتنر، رادار و دوئل (فاز ۵)
+            </button>
             <button
               onClick={() => setActiveTab('aiTutor')}
               className={`flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${
@@ -173,17 +192,6 @@ export const App: React.FC = () => {
               حل تمرین‌های کتاب ({chapter.textbookExercises.length})
             </button>
             <button
-              onClick={() => setActiveTab('flashcards')}
-              className={`flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${
-                activeTab === 'flashcards'
-                  ? 'bg-indigo-600 text-white shadow-sm'
-                  : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300'
-              }`}
-            >
-              <Layers className="w-4 h-4" />
-              فلش‌کارت‌ها و نقشه ذهنی
-            </button>
-            <button
               onClick={() => setActiveTab('prerequisites')}
               className={`flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${
                 activeTab === 'prerequisites'
@@ -196,6 +204,50 @@ export const App: React.FC = () => {
             </button>
           </div>
         </section>
+
+        {activeTab === 'assessment' && (
+          <div className="space-y-5">
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                onClick={() => setActiveAssessmentTool('examRadar')}
+                className={`flex items-center gap-1.5 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold border transition ${
+                  activeAssessmentTool === 'examRadar'
+                    ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
+                    : 'surface-card bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300'
+                }`}
+              >
+                <FileCheck2 className="w-4 h-4" />
+                ۱. آزمون‌ساز زمان‌دار، بانک اشتباهات من و کارنامه راداری
+              </button>
+              <button
+                onClick={() => setActiveAssessmentTool('leitnerMindMap')}
+                className={`flex items-center gap-1.5 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold border transition ${
+                  activeAssessmentTool === 'leitnerMindMap'
+                    ? 'bg-amber-600 text-white border-amber-600 shadow-sm'
+                    : 'surface-card bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300'
+                }`}
+              >
+                <Layers className="w-4 h-4" />
+                ۲. جعبه لایتنر ۵ خانه‌ای هوشمند و نقشه ذهنی قابل چاپ
+              </button>
+              <button
+                onClick={() => setActiveAssessmentTool('gamification')}
+                className={`flex items-center gap-1.5 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold border transition ${
+                  activeAssessmentTool === 'gamification'
+                    ? 'bg-rose-600 text-white border-rose-600 shadow-sm'
+                    : 'surface-card bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300'
+                }`}
+              >
+                <Swords className="w-4 h-4" />
+                ۳. درخت مهارت فصل ۴ (Skill Tree) و دوئل ریاضی ۶۰ ثانیه‌ای
+              </button>
+            </div>
+
+            {activeAssessmentTool === 'examRadar' && <ExamRadarHub />}
+            {activeAssessmentTool === 'leitnerMindMap' && <LeitnerMindMapHub />}
+            {activeAssessmentTool === 'gamification' && <GamificationArena />}
+          </div>
+        )}
 
         {activeTab === 'aiTutor' && (
           <div className="space-y-5">
@@ -425,53 +477,6 @@ export const App: React.FC = () => {
                 <StepByStepMathResolver steps={ex.steps} />
               </div>
             ))}
-          </div>
-        )}
-
-        {activeTab === 'flashcards' && (
-          <div className="space-y-6">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {chapter.flashcards.map((card) => (
-                <div
-                  key={card.id}
-                  className="surface-card rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 space-y-2"
-                >
-                  <div className="text-xs font-bold text-indigo-600 dark:text-indigo-400">
-                    {card.frontTitle}
-                  </div>
-                  <div className="bg-slate-100 dark:bg-slate-800 rounded-xl p-2 text-center">
-                    <MathRenderer latex={card.frontLatex} block />
-                  </div>
-                  <p className="text-xs text-slate-600 dark:text-slate-300">
-                    {card.backExplanation}
-                  </p>
-                  {card.trapWarning && (
-                    <div className="text-[11px] font-bold text-rose-600 dark:text-rose-400 bg-rose-500/10 px-2.5 py-1.5 rounded-lg">
-                      ⚠️ {card.trapWarning}
-                    </div>
-                  )}
-                </div>
-              ))}
-            </div>
-
-            <div className="surface-card rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5">
-              <div className="flex items-center gap-2 mb-4">
-                <Network className="w-5 h-5 text-indigo-600" />
-                <h3 className="font-extrabold text-base">{chapter.mindMap.title}</h3>
-              </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                {chapter.mindMap.children?.map((node) => (
-                  <div key={node.id} className={`rounded-2xl border p-3.5 ${node.colorClass}`}>
-                    <div className="font-bold text-sm mb-1">{node.title}</div>
-                    {node.formulaLatex && <MathRenderer latex={node.formulaLatex} block />}
-                    <p className="text-xs mt-1">{node.description}</p>
-                    {node.examTrap && (
-                      <div className="text-[11px] font-bold mt-2 opacity-90">⚠️ {node.examTrap}</div>
-                    )}
-                  </div>
-                ))}
-              </div>
-            </div>
           </div>
         )}
 

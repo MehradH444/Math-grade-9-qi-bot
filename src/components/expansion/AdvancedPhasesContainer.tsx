@@ -1,20 +1,21 @@
 import React, { useState } from 'react';
 import { Phase6NationalSampadHub } from './Phase6NationalSampadHub';
+import { Phase7ProceduralAndAllChaptersHub } from './Phase7ProceduralAndAllChaptersHub';
 
 export const AdvancedPhasesContainer: React.FC = () => {
   const [isOpen, setIsOpen] = useState(true);
-  const [activePhase, setActivePhase] = useState<number>(6);
+  const [activePhase, setActivePhase] = useState<number>(7);
 
   return (
     <div dir="rtl" className="w-full max-w-7xl mx-auto px-4 mt-4">
-      <div className="bg-gradient-to-l from-indigo-900 via-slate-900 to-purple-900 text-white rounded-2xl p-4 shadow-lg border border-indigo-500/30">
+      <div className="bg-gradient-to-l from-indigo-900 via-slate-900 to-teal-900 text-white rounded-2xl p-4 shadow-lg border border-indigo-500/30">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
             <span className="px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 text-xs font-extrabold">
               بسته توسعه جامع (فاز ۶ تا ۱۷)
             </span>
             <h2 className="text-sm md:text-base font-extrabold">
-              موتورهای پیشرفته امتحانات نهایی، تیزهوشان (سمپاد)، المپیاد و هوش مصنوعی
+              موتورهای پیشرفته امتحانات نهایی، تیزهوشان (سمپاد)، تولید سوال پویا و ۸ فصل کامل
             </h2>
           </div>
           <button
@@ -40,16 +41,27 @@ export const AdvancedPhasesContainer: React.FC = () => {
           >
             ✅ فاز ۶: امتحان نهایی (بارم ۰.۲۵) و سمپاد (نمره منفی)
           </button>
+          <button
+            onClick={() => {
+              setActivePhase(7);
+              setIsOpen(true);
+            }}
+            className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
+              activePhase === 7
+                ? 'bg-teal-400 text-slate-950 shadow'
+                : 'bg-white/10 text-white hover:bg-white/20'
+            }`}
+          >
+            ✅ فاز ۷: موتور تولید بی‌نهایت سوال پویا + آزمایشگاه ۸ فصل کتاب
+          </button>
           <span className="px-3 py-1.5 rounded-xl text-xs font-medium bg-white/5 text-indigo-200 border border-white/10">
-            ⏳ فاز ۷ (مرحله بعد): تولید بی‌نهایت سوال پویا + ۸ فصل کامل
-          </span>
-          <span className="px-3 py-1.5 rounded-xl text-xs font-medium bg-white/5 text-indigo-200 border border-white/10">
-            ⏳ فاز ۸ تا ۱۷: آماده افزودن مرحله‌به‌مرحله
+            ⏳ فاز ۸ (مرحله بعد): یادگیری معکوس فاینمن («من معلمم») + اتاق فرار ریاضی
           </span>
         </div>
       </div>
 
       {isOpen && activePhase === 6 && <Phase6NationalSampadHub />}
+      {isOpen && activePhase === 7 && <Phase7ProceduralAndAllChaptersHub />}
     </div>
   );
 };

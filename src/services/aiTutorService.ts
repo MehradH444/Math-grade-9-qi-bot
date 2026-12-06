@@ -12,7 +12,7 @@ export interface TutorChatMessage {
   timestamp: string;
 }
 
-export interfaceRagKnowledgeNode {
+export interface RagKnowledgeNode {
   id: string;
   keywords: string[];
   topicTitle: string;
@@ -40,7 +40,7 @@ export interface HandwritingInspectionSample {
   prerequisiteFix: string;
 }
 
-const CHAPTER4_RAG_NODES: interfaceRagKnowledgeNode[] = [
+const CHAPTER4_RAG_NODES: RagKnowledgeNode[] = [
   {
     id: 'rag-negative-power',
     keywords: ['توان منفی', 'منفی', 'معکوس', 'وارون', 'کسر', '^-', 'a^-n'],

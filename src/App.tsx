@@ -1,3 +1,4 @@
+import { AdvancedPhasesContainer } from "./components/expansion/AdvancedPhasesContainer";
 import React, { useEffect, useState } from 'react';
 import { useAppStore } from '@/store/useAppStore';
 import { ZenPomodoroBar } from '@/components/ui/ZenPomodoroBar';
@@ -83,6 +84,7 @@ export const App: React.FC = () => {
       <ZenPomodoroBar />
 
       <main className="max-w-6xl mx-auto px-4 pt-5 space-y-6">
+        <AdvancedPhasesContainer />
         <section className="surface-card rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>

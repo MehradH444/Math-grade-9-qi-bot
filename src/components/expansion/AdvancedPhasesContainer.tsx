@@ -4,21 +4,22 @@ import { Phase7ProceduralAndAllChaptersHub } from './Phase7ProceduralAndAllChapt
 import { Phase8FeynmanAndEscapeRoomHub } from './Phase8FeynmanAndEscapeRoomHub';
 import { Phase9PlannerReportPwaHub } from './Phase9PlannerReportPwaHub';
 import { Phase10CustomSolverAndTrapsHub } from './Phase10CustomSolverAndTrapsHub';
+import { Phase11OlympiadAndStemHub } from './Phase11OlympiadAndStemHub';
 
 export const AdvancedPhasesContainer: React.FC = () => {
   const [isOpen, setIsOpen] = useState(true);
-  const [activePhase, setActivePhase] = useState<number>(10);
+  const [activePhase, setActivePhase] = useState<number>(11);
 
   return (
     <div dir="rtl" className="w-full max-w-7xl mx-auto px-4 mt-4">
-      <div className="bg-gradient-to-l from-indigo-900 via-slate-900 to-violet-900 text-white rounded-2xl p-4 shadow-lg border border-indigo-500/30">
+      <div className="bg-gradient-to-l from-indigo-900 via-slate-900 to-emerald-900 text-white rounded-2xl p-4 shadow-lg border border-indigo-500/30">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
             <span className="px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 text-xs font-extrabold">
               بسته توسعه جامع (فاز ۶ تا ۱۷)
             </span>
             <h2 className="text-sm md:text-base font-extrabold">
-              موتورهای پیشرفته نهایی، سمپاد، تولید سوال، فاینمن، برنامه‌ریز، حل‌کننده دلخواه و رادار تله‌ها
+              موتورهای پیشرفته نهایی، سمپاد، تولید سوال، فاینمن، برنامه‌ریز، حل‌کننده دلخواه، تله‌ها و المپیاد/STEM
             </h2>
           </div>
           <button
@@ -81,7 +82,7 @@ export const AdvancedPhasesContainer: React.FC = () => {
                 : 'bg-white/10 text-white hover:bg-white/20'
             }`}
           >
-            ✅ فاز ۹: برنامه‌ریز ۱۴ روزه + کارنامه والدین/دبیر + PWA
+            ✅ فاز ۹: برنامه‌ریز ۱۴ روزه + کارنامه والدین/دبیر
           </button>
           <button
             onClick={() => {
@@ -94,10 +95,23 @@ export const AdvancedPhasesContainer: React.FC = () => {
                 : 'bg-white/10 text-white hover:bg-white/20'
             }`}
           >
-            ✅ فاز ۱۰: حل‌کننده گام‌به‌گام عبارت دلخواه + رادار تله‌های امتحانی
+            ✅ فاز ۱۰: حل‌کننده عبارت دلخواه + رادار تله‌ها
+          </button>
+          <button
+            onClick={() => {
+              setActivePhase(11);
+              setIsOpen(true);
+            }}
+            className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
+              activePhase === 11
+                ? 'bg-emerald-400 text-slate-950 shadow'
+                : 'bg-white/10 text-white hover:bg-white/20'
+            }`}
+          >
+            ✅ فاز ۱۱: باشگاه المپیاد و کانگورو + شبیه‌ساز دنیای واقعی (STEM)
           </button>
           <span className="px-3 py-1.5 rounded-xl text-xs font-medium bg-white/5 text-indigo-200 border border-white/10">
-            ⏳ فاز ۱۱ (مرحله بعد): باشگاه المپیاد و کانگورو + شبیه‌ساز ریاضی در دنیای واقعی (STEM)
+            ⏳ فاز ۱۲ (مرحله بعد): مربی محاسبات ذهنی سریع + کارگاه «طراح سوال شو»
           </span>
         </div>
       </div>
@@ -107,6 +121,7 @@ export const AdvancedPhasesContainer: React.FC = () => {
       {isOpen && activePhase === 8 && <Phase8FeynmanAndEscapeRoomHub />}
       {isOpen && activePhase === 9 && <Phase9PlannerReportPwaHub />}
       {isOpen && activePhase === 10 && <Phase10CustomSolverAndTrapsHub />}
+      {isOpen && activePhase === 11 && <Phase11OlympiadAndStemHub />}
     </div>
   );
 };

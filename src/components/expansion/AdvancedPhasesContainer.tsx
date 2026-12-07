@@ -8,21 +8,22 @@ import { Phase11OlympiadAndStemHub } from './Phase11OlympiadAndStemHub';
 import { Phase12MentalMathAndCreatorHub } from './Phase12MentalMathAndCreatorHub';
 import { Phase13Grade10BridgeAndCounselorHub } from './Phase13Grade10BridgeAndCounselorHub';
 import { Phase14GeometricProofAndVisualsHub } from './Phase14GeometricProofAndVisualsHub';
+import { Phase15WordProblemAndWhatIfHub } from './Phase15WordProblemAndWhatIfHub';
 
 export const AdvancedPhasesContainer: React.FC = () => {
   const [isOpen, setIsOpen] = useState(true);
-  const [activePhase, setActivePhase] = useState<number>(14);
+  const [activePhase, setActivePhase] = useState<number>(15);
 
   return (
     <div dir="rtl" className="w-full max-w-7xl mx-auto px-4 mt-4">
-      <div className="bg-gradient-to-l from-indigo-900 via-slate-900 to-lime-950 text-white rounded-2xl p-4 shadow-lg border border-indigo-500/30">
+      <div className="bg-gradient-to-l from-indigo-900 via-slate-900 to-sky-900 text-white rounded-2xl p-4 shadow-lg border border-indigo-500/30">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
             <span className="px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 text-xs font-extrabold">
               بسته توسعه جامع (فاز ۶ تا ۱۷)
             </span>
             <h2 className="text-sm md:text-base font-extrabold">
-              موتورهای پیشرفته نهایی، سمپاد، سوال پویا، فاینمن، برنامه‌ریز، حل‌کننده دلخواه، المپیاد، محاسبات ذهنی، پل دهم و اثبات هندسی
+              موتورهای پیشرفته نهایی، سمپاد، سوال پویا، فاینمن، برنامه‌ریز، حل‌کننده، المپیاد، محاسبات ذهنی، پل دهم، اثبات هندسی و مترجم کلامی
             </h2>
           </div>
           <button
@@ -150,10 +151,23 @@ export const AdvancedPhasesContainer: React.FC = () => {
                 : 'bg-white/10 text-white hover:bg-white/20'
             }`}
           >
-            ✅ فاز ۱۴: پازل تعاملی اثبات هندسی + اثبات‌های بصری بدون کلام
+            ✅ فاز ۱۴: پازل اثبات هندسی + اثبات بصری
+          </button>
+          <button
+            onClick={() => {
+              setActivePhase(15);
+              setIsOpen(true);
+            }}
+            className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
+              activePhase === 15
+                ? 'bg-sky-400 text-slate-950 shadow'
+                : 'bg-white/10 text-white hover:bg-white/20'
+            }`}
+          >
+            ✅ فاز ۱۵: مترجم «مسئله کلامی به معادله» + آزمایشگاه What-If
           </button>
           <span className="px-3 py-1.5 rounded-xl text-xs font-medium bg-white/5 text-indigo-200 border border-white/10">
-            ⏳ فاز ۱۵ (مرحله بعد): مترجم هوشمند «مسئله کلامی به معادله» + آزمایشگاه What-If
+            ⏳ فاز ۱۶ (مرحله بعد): حالت نمایش ضدِ خطای دید و بی‌دقتی + مسابقه با سایه رکورد شخصی (Ghost Mode)
           </span>
         </div>
       </div>
@@ -167,6 +181,7 @@ export const AdvancedPhasesContainer: React.FC = () => {
       {isOpen && activePhase === 12 && <Phase12MentalMathAndCreatorHub />}
       {isOpen && activePhase === 13 && <Phase13Grade10BridgeAndCounselorHub />}
       {isOpen && activePhase === 14 && <Phase14GeometricProofAndVisualsHub />}
+      {isOpen && activePhase === 15 && <Phase15WordProblemAndWhatIfHub />}
     </div>
   );
 };

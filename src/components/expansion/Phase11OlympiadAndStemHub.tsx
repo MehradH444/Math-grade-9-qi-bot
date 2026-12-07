@@ -142,7 +142,7 @@ const OLYMPIAD_PROBLEMS: OlympiadProblem[] = [
   }
 ];
 
-interfaceSpaceDestination {
+interface SpaceDestination {
   id: string;
   name: string;
   distanceKmMantissa: number;

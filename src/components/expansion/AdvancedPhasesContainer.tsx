@@ -10,21 +10,22 @@ import { Phase13Grade10BridgeAndCounselorHub } from './Phase13Grade10BridgeAndCo
 import { Phase14GeometricProofAndVisualsHub } from './Phase14GeometricProofAndVisualsHub';
 import { Phase15WordProblemAndWhatIfHub } from './Phase15WordProblemAndWhatIfHub';
 import { Phase16VisualFocusAndGhostRaceHub } from './Phase16VisualFocusAndGhostRaceHub';
+import { Phase17DictionaryAndCheatSheetHub } from './Phase17DictionaryAndCheatSheetHub';
 
 export const AdvancedPhasesContainer: React.FC = () => {
   const [isOpen, setIsOpen] = useState(true);
-  const [activePhase, setActivePhase] = useState<number>(16);
+  const [activePhase, setActivePhase] = useState<number>(17);
 
   return (
     <div dir="rtl" className="w-full max-w-7xl mx-auto px-4 mt-4">
-      <div className="bg-gradient-to-l from-indigo-900 via-slate-900 to-rose-950 text-white rounded-2xl p-4 shadow-lg border border-indigo-500/30">
+      <div className="bg-gradient-to-l from-indigo-950 via-slate-900 to-emerald-950 text-white rounded-2xl p-4 shadow-lg border border-amber-400/40">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
-            <span className="px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 text-xs font-extrabold">
-              بسته توسعه جامع (فاز ۶ تا ۱۷)
+            <span className="px-3 py-1 rounded-lg bg-amber-400 text-slate-950 text-xs font-extrabold">
+              🎉 تمامی ۱۷ فاز فعال شدند (نسخه جامع بی‌رقیب ریاضی نهم)
             </span>
             <h2 className="text-sm md:text-base font-extrabold">
-              موتورهای پیشرفته نهایی، سمپاد، سوال پویا، فاینمن، برنامه‌ریز، حل‌کننده، المپیاد، محاسبات ذهنی، پل دهم، اثبات هندسی، مترجم کلامی و ضدِ خطای دید
+              مجموعه کامل موتورهای امتحان نهایی، سمپاد، سوال پویا، فاینمن، برنامه‌ریز، حل‌کننده دلخواه، المپیاد، محاسبات ذهنی، پل دهم، اثبات هندسی، مترجم کلامی، ضدِ بی‌دقتی و تقلب‌نامه
             </h2>
           </div>
           <button
@@ -35,7 +36,7 @@ export const AdvancedPhasesContainer: React.FC = () => {
           </button>
         </div>
 
-        {/* Phase Navigation Pills */}
+        {/* Phase Navigation Pills (All Phases 6 to 17 Active!) */}
         <div className="flex flex-wrap gap-2 mt-3 pt-3 border-t border-white/15">
           <button
             onClick={() => {
@@ -178,11 +179,21 @@ export const AdvancedPhasesContainer: React.FC = () => {
                 : 'bg-white/10 text-white hover:bg-white/20'
             }`}
           >
-            ✅ فاز ۱۶: حالت ضدِ خطای دید و بی‌دقتی + مسابقه با سایه (Ghost Mode)
+            ✅ فاز ۱۶: ضدِ خطای دید + مسابقه با سایه (Ghost)
           </button>
-          <span className="px-3 py-1.5 rounded-xl text-xs font-medium bg-white/5 text-indigo-200 border border-white/10">
-            ⏳ فاز ۱۷ (مرحله پایانی): دیکشنری تعاملی نمادها + تقلب‌نامه هوشمند شب امتحان و کارت‌های «اشتباه نگیرید!»
-          </span>
+          <button
+            onClick={() => {
+              setActivePhase(17);
+              setIsOpen(true);
+            }}
+            className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
+              activePhase === 17
+                ? 'bg-yellow-300 text-slate-950 shadow ring-2 ring-white'
+                : 'bg-white/10 text-white hover:bg-white/20'
+            }`}
+          >
+            🏆 فاز ۱۷: تقلب‌نامه هوشمند شب امتحان + دیکشنری نمادها + «اشتباه نگیرید!»
+          </button>
         </div>
       </div>
 
@@ -197,6 +208,7 @@ export const AdvancedPhasesContainer: React.FC = () => {
       {isOpen && activePhase === 14 && <Phase14GeometricProofAndVisualsHub />}
       {isOpen && activePhase === 15 && <Phase15WordProblemAndWhatIfHub />}
       {isOpen && activePhase === 16 && <Phase16VisualFocusAndGhostRaceHub />}
+      {isOpen && activePhase === 17 && <Phase17DictionaryAndCheatSheetHub />}
     </div>
   );
 };

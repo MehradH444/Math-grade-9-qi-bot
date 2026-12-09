@@ -311,7 +311,7 @@ export const GamificationArena: React.FC = () => {
         <div>
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-purple-500/10 text-purple-600 dark:text-purple-400 mb-1">
             <Trophy className="w-3.5 h-3.5" />
-            گیمیفیکیشن، درخت مهارت و رقابت سرعتی (فاز ۵)
+            گیمیفیکیشن، درخت مهارت و رقابت سرعتی
           </span>
           <h3 className="text-lg sm:text-xl font-black text-slate-900 dark:text-white">
             درخت مهارت فصل ۴ (Skill Tree) و دوئل ریاضی ۶۰ ثانیه‌ای

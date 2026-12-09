@@ -546,7 +546,7 @@ export const ExamRadarHub: React.FC = () => {
               <ShieldAlert className="w-6 h-6 text-rose-600 dark:text-rose-400" />
               <div>
                 <h4 className="text-sm sm:text-base font-black text-rose-900 dark:text-rose-200">
-                  بانک اشتباهات شخصی شما (تجمیع‌شده از آزمون‌ها و اسکنر دست‌خط فاز ۴)
+                  بانک اشتباهات شخصی شما (تجمیع‌شده از آزمون‌ها و اسکنر دست‌خط ماژول تخصصی)
                 </h4>
                 <p className="text-xs text-rose-700 dark:text-rose-300">
                   هر سوالی که در آزمون اشتباه بزنید یا در عیب‌یاب دست‌خط ذخیره کنید، اینجا نگه‌داری می‌شود تا شب امتحان مرور کنید.

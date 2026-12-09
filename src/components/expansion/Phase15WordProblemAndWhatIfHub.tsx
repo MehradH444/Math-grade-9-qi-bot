@@ -298,7 +298,7 @@ export const Phase15WordProblemAndWhatIfHub: React.FC = () => {
       <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b border-sky-100 pb-4 mb-5">
         <div>
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-sky-100 text-sky-950 mb-2">
-            🔍 فاز ۱۵ فعال شد: مترجم هوشمند «مسئله کلامی به معادله» (X-Ray) + آزمایشگاه «چه می‌شود اگر؟»
+            🔍 ماژول تخصصی: مترجم هوشمند «مسئله کلامی به معادله» (X-Ray) + آزمایشگاه «چه می‌شود اگر؟»
           </span>
           <h2 className="text-xl md:text-2xl font-extrabold text-slate-900">
             کالبدشکاف رنگی مسائل متنی کتاب و آزمایشگاه اسلایدری رفتار فرمول‌ها (What-If Lab)

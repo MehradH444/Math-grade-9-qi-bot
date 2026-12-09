@@ -122,7 +122,7 @@ export const Phase9PlannerReportPwaHub: React.FC = () => {
           chapterPages: 'مرور سریع کل صفحات ۵۸ تا ۷۷ + فلش‌کارت‌های خانه ۵ لایتنر',
           formulaReview: '\\sqrt{x^2} = |x| \\quad , \\quad (\\frac{a}{b})^{-n} = (\\frac{b}{a})^n \\quad , \\quad \\frac{c}{\\sqrt{a}} = \\frac{c\\sqrt{a}}{a}',
           tasks: [
-            `اجرای ۱ نوبت آزمون جامع در تب فاز ۶ (${examTarget}) با تایمر رسمی`,
+            `اجرای ۱ نوبت آزمون جامع در تب ماژول تخصصی (${examTarget}) با تایمر رسمی`,
             'بررسی بانک اشتباهات من و مرور کارت‌های قرمز جعبه لایتنر',
             'استراحت ذهنی و مرور تقلب‌نامه فرمول‌ها در حالت Zen'
           ],
@@ -136,8 +136,8 @@ export const Phase9PlannerReportPwaHub: React.FC = () => {
           chapterPages: topic.chapterRef,
           formulaReview: topic.formulaSample,
           tasks: [
-            'تصحیح ۲ برگه ربات دانش‌آموز در تب فاز ۸ (روش فاینمن)',
-            'تولید ۵ سوال غیرتکراری در موتور پویا (فاز ۷) و ثبت زنجیره بدون خطا',
+            'تصحیح ۲ برگه ربات دانش‌آموز در تب ماژول تخصصی (روش فاینمن)',
+            'تولید ۵ سوال غیرتکراری در موتور پویا و ثبت زنجیره بدون خطا',
             'مرور کارت‌های خانه ۲ و ۳ جعبه لایتنر'
           ],
           estimatedMinutes: dailyMinutes
@@ -151,7 +151,7 @@ export const Phase9PlannerReportPwaHub: React.FC = () => {
           formulaReview: topic.formulaSample,
           tasks: [
             `مطالعه درس‌نامه با لحن «${examTarget.includes('تیزهوشان') ? 'مفهومی پیشرفته' : 'استاندارد امتحانی'}» (${Math.round(dailyMinutes * 0.35)} دقیقه)`,
-            `حل گام‌به‌گام ۴ سوال تشریحی با بارم ۰.۲۵ نمره‌ای در فاز ۶ (${Math.round(dailyMinutes * 0.4)} دقیقه)`,
+            `حل گام‌به‌گام ۴ سوال تشریحی با بارم ۰.۲۵ نمره‌ای در ماژول تخصصی (${Math.round(dailyMinutes * 0.4)} دقیقه)`,
             `ثبت نکات کلیدی در جعبه لایتنر و ۱ دور دوئل ۶۰ ثانیه‌ای (${Math.round(dailyMinutes * 0.25)} دقیقه)`
           ],
           estimatedMinutes: dailyMinutes
@@ -204,7 +204,7 @@ export const Phase9PlannerReportPwaHub: React.FC = () => {
       <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b border-cyan-100 pb-4 mb-5">
         <div>
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-cyan-100 text-cyan-950 mb-2">
-            📅 فاز ۹ فعال شد: برنامه‌ریز هوشمند شب امتحان + کارنامه والدین/دبیر + نصب آفلاین PWA
+            📅 ماژول تخصصی: برنامه‌ریز هوشمند شب امتحان + کارنامه والدین/دبیر + نصب آفلاین PWA
           </span>
           <h2 className="text-xl md:text-2xl font-extrabold text-slate-900">
             تقویم مرور هوشمند ۷/۱۴ روزه، گزارش رسمی والدین و دبیر و مدیریت کش آفلاین (PWA)
@@ -556,7 +556,7 @@ export const Phase9PlannerReportPwaHub: React.FC = () => {
                 {cacheWarmupDone ? '۱۰۰٪ آماده کار بدون اینترنت' : 'در حال آماده‌سازی کش...'}
               </div>
               <p className="text-xs text-slate-600">
-                تمام موتورهای تولید سوال پویا (فاز ۷)، مصحح بارم نهایی (فاز ۶) و اتاق فرار (فاز ۸) در حافظه مرورگر بارگذاری شده‌اند و بدون نیاز به سرور خارجی کار می‌کنند.
+                تمام موتورهای تولید سوال پویا، مصحح بارم نهایی و اتاق فرار در حافظه مرورگر بارگذاری شده‌اند و بدون نیاز به سرور خارجی کار می‌کنند.
               </p>
               <button
                 onClick={() => setCacheWarmupDone(true)}

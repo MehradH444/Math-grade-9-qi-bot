@@ -314,7 +314,7 @@ export const Phase11OlympiadAndStemHub: React.FC = () => {
       <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b border-emerald-100 pb-4 mb-5">
         <div>
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-950 mb-2">
-            🏅 فاز ۱۱ فعال شد: باشگاه المپیاد و کانگورو + شبیه‌ساز ریاضی در دنیای واقعی (STEM)
+            🏅 ماژول تخصصی: باشگاه المپیاد و کانگورو + شبیه‌ساز ریاضی در دنیای واقعی (STEM)
           </span>
           <h2 className="text-xl md:text-2xl font-extrabold text-slate-900">
             آزمایشگاه سوالات المپیاد نوجوانان، کانگورو و شبیه‌ساز نجوم، نانو و مهندسی

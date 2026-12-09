@@ -315,7 +315,7 @@ export const Phase6NationalSampadHub: React.FC = () => {
       <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b border-indigo-100 pb-4 mb-5">
         <div>
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-indigo-100 text-indigo-800 mb-2">
-            ✨ فاز ۶ فعال شد: سنجش رسمی نهایی و تیزهوشان (بدون تغییر در فازهای ۱ تا ۵)
+            ✨ ماژول تخصصی: سنجش رسمی نهایی و تیزهوشان (بدون تغییر در ماژول‌های تخصصی)
           </span>
           <h2 className="text-xl md:text-2xl font-extrabold text-slate-900">
             شبیه‌ساز امتحان نهایی کشوری (بارم ۰.۲۵) و آزمون ورودی تیزهوشان (سمپاد)

@@ -307,7 +307,7 @@ export const PhotoMathInspector: React.FC = () => {
                 <BookmarkPlus className="w-4 h-4" />
                 {savedToMistakeBank
                   ? '✅ در «بانک اشتباهات من» ثبت شد (+15 XP)'
-                  : 'افزودن این خطا به «بانک اشتباهات من» برای آزمون‌ساز فاز ۵'}
+                  : 'افزودن این خطا به «بانک اشتباهات من» برای آزمون‌ساز ماژول تخصصی'}
               </button>
             </div>
           </div>

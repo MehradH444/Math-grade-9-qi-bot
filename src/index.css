@@ -65,3 +65,58 @@
     color: black !important;
   }
 }
+
+/* KHWARIZMI_PRO_UI_START */
+@keyframes proFadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.khwarizmi-pro-workspace > div {
+  animation: proFadeUp 0.28s ease-out;
+}
+
+/* Harmonize inner module wrappers so all 13 sections share one refined executive design language */
+.khwarizmi-pro-workspace > div.bg-white {
+  border-radius: 1.5rem !important;
+  border-width: 1px !important;
+  border-color: rgba(203, 213, 225, 0.9) !important;
+  box-shadow: 0 20px 40px -20px rgba(15, 23, 42, 0.35), 0 4px 12px -4px rgba(15, 23, 42, 0.08) !important;
+  margin-top: 0.75rem !important;
+  margin-bottom: 0.75rem !important;
+}
+
+/* Prevent wide KaTeX equations from breaking mobile layout */
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.35rem 0.25rem;
+  margin: 0.4rem 0 !important;
+  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
+}
+
+.khwarizmi-pro-workspace button {
+  transition: transform 0.15s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.khwarizmi-pro-workspace button:active {
+  transform: scale(0.985);
+}
+
+/* Cleaner custom scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.08);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(99, 102, 241, 0.45);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(99, 102, 241, 0.75);
+}
+/* KHWARIZMI_PRO_UI_END */

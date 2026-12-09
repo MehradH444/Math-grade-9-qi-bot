@@ -198,7 +198,7 @@ export const Phase12MentalMathAndCreatorHub: React.FC = () => {
       <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b border-fuchsia-100 pb-4 mb-5">
         <div>
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-fuchsia-100 text-fuchsia-950 mb-2">
-            ⚡ فاز ۱۲ فعال شد: مربی محاسبات ذهنی سریع + کارگاه «طراح سوال شو»
+            ⚡ ماژول تخصصی: مربی محاسبات ذهنی سریع + کارگاه «طراح سوال شو»
           </span>
           <h2 className="text-xl md:text-2xl font-extrabold text-slate-900">
             باشگاه محاسبات ذهنی بدون ماشین‌حساب و موتور طراحی و اعتبارسنجی سوال دانش‌آموز

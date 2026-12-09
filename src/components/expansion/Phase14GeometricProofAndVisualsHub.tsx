@@ -342,7 +342,7 @@ export const Phase14GeometricProofAndVisualsHub: React.FC = () => {
       <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b border-lime-100 pb-4 mb-5">
         <div>
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-lime-100 text-lime-950 mb-2">
-            📐 فاز ۱۴ فعال شد: پازل تعاملی اثبات هندسی (فصل ۳) + اثبات‌های بصری بدون کلام (فصل ۴ و ۵)
+            📐 ماژول تخصصی: پازل تعاملی اثبات هندسی (فصل ۳) + اثبات‌های بصری بدون کلام (فصل ۴ و ۵)
           </span>
           <h2 className="text-xl md:text-2xl font-extrabold text-slate-900">
             کارگاه ساختمان اثبات هندسی (فرض، قضیه و حکم) و آزمایشگاه مساحتی اتحادها و مارپیچ رادیکالی

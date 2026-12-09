@@ -91,7 +91,7 @@ export const App: React.FC = () => {
               <div className="flex flex-wrap items-center gap-2 mb-2">
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-indigo-500/10 text-indigo-600 dark:text-indigo-400">
                   <Sparkles className="w-3.5 h-3.5" />
-                  تمامی فازهای ۱ تا ۵ فعال شدند: نسخه کامل ریاضی‌یار هوشمند نهم
+                  سامانه ریاضی‌یار نهم با محوریت تخصصی فصل ۴ توان و ریشه | سازنده: مهراد حیدریان
                 </span>
                 <button
                   onClick={toggleMathKeyboard}
@@ -147,7 +147,7 @@ export const App: React.FC = () => {
               }`}
             >
               <Trophy className="w-4 h-4" />
-              🏆 آزمون، لایتنر، رادار و دوئل (فاز ۵)
+              🏆 آزمون، لایتنر، رادار و دوئل
             </button>
             <button
               onClick={() => setActiveTab('aiTutor')}
@@ -158,7 +158,7 @@ export const App: React.FC = () => {
               }`}
             >
               <Bot className="w-4 h-4" />
-              🤖 معلم سقراطی و عیب‌یاب دست‌خط (فاز ۴)
+              🤖 معلم سقراطی و عیب‌یاب دست‌خط
             </button>
             <button
               onClick={() => setActiveTab('lab')}
@@ -169,7 +169,7 @@ export const App: React.FC = () => {
               }`}
             >
               <Compass className="w-4 h-4" />
-              🧪 آزمایشگاه رادیکال و تخته لمسی (فاز ۳)
+              🧪 آزمایشگاه رادیکال و تخته لمسی
             </button>
             <button
               onClick={() => setActiveTab('lessons')}

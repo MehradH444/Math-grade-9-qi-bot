@@ -356,7 +356,7 @@ export const Phase16VisualFocusAndGhostRaceHub: React.FC = () => {
       <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b border-rose-100 pb-4 mb-5">
         <div>
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-950 mb-2">
-            👁️ فاز ۱۶ فعال شد: تفکیک‌گر بصری ضدِ خطای دید و بی‌دقتی + مسابقه با سایه رکورد شخصی (Ghost Mode)
+            👁️ ماژول تخصصی: تفکیک‌گر بصری ضدِ خطای دید و بی‌دقتی + مسابقه با سایه رکورد شخصی (Ghost Mode)
           </span>
           <h2 className="text-xl md:text-2xl font-extrabold text-slate-900">
             سپر دیداری ضدِ بی‌دقتی (کدگذاری رنگی پرانتزها و علامت‌ها) و پیست مسابقه با سایه (Ghost Race)

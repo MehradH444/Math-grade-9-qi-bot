@@ -313,7 +313,7 @@ export const Phase17DictionaryAndCheatSheetHub: React.FC = () => {
       <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b border-amber-100 pb-4 mb-5">
         <div>
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-950 mb-2">
-            🏆 فاز ۱۷ (تکمیل نهایی کل ۱۷ فاز!): تقلب‌نامه هوشمند شب امتحان + دیکشنری نمادها + کارت‌های «اشتباه نگیرید!»
+            🏆 مرجع جامع تخصصی: تقلب‌نامه هوشمند شب امتحان + دیکشنری نمادها + کارت‌های «اشتباه نگیرید!»
           </span>
           <h2 className="text-xl md:text-2xl font-extrabold text-slate-900">
             مرجع طلایی فرمول‌های شب امتحان (۸ فصل)، فرهنگ‌نامه تعاملی نمادها و مقایسه مفاهیم دوقلو

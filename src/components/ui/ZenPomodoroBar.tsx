@@ -80,10 +80,10 @@ export const ZenPomodoroBar: React.FC = () => {
             </div>
             <div>
               <h1 className="font-extrabold text-sm sm:text-base text-slate-900 dark:text-white leading-tight">
-                ریاضی‌یار هوشمند نهم
+                سامانه ریاضی‌یار نهم
               </h1>
               <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                فصل ۴: توان و ریشه (معماری ماژولار)
+                محوریت تخصصی فصل ۴ توان و ریشه | سازنده: مهراد حیدریان
               </p>
             </div>
           </div>

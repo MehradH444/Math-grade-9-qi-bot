@@ -235,7 +235,7 @@ export const Phase13Grade10BridgeAndCounselorHub: React.FC = () => {
       <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b border-blue-100 pb-4 mb-5">
         <div>
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-blue-100 text-blue-950 mb-2">
-            🎓 فاز ۱۳ فعال شد: پل ارتباطی «نهم به دهم و کنکور» + مشاور هوشمند هدایت تحصیلی
+            🎓 ماژول تخصصی: پل ارتباطی «نهم به دهم و کنکور» + مشاور هوشمند هدایت تحصیلی
           </span>
           <h2 className="text-xl md:text-2xl font-extrabold text-slate-900">
             پیش‌نمایش تعاملی ریاضی دهم (توان‌های گویا و کنکور) و سیستم هوشمند هدایت تحصیلی

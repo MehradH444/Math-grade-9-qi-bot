@@ -356,7 +356,7 @@ export const Phase7ProceduralAndAllChaptersHub: React.FC = () => {
       <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b border-teal-100 pb-4 mb-5">
         <div>
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-teal-100 text-teal-900 mb-2">
-            🚀 فاز ۷ فعال شد: موتور تولید بی‌نهایت سوال پویا + آزمایشگاه تعاملی ۸ فصل کامل
+            🚀 ماژول تخصصی: موتور تولید بی‌نهایت سوال پویا + آزمایشگاه تعاملی ۸ فصل کامل
           </span>
           <h2 className="text-xl md:text-2xl font-extrabold text-slate-900">
             موتور الگوریتمی سوالات غیرتکراری (Procedural Engine) و پوشش کامل فصل‌های ۱ تا ۸
